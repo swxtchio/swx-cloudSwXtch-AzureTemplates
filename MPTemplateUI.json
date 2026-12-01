@@ -130,9 +130,9 @@
                             },
                             "osPlatform": "Linux",
                             "imageReference": {
-                                "publisher": "Canonical",
-                                "offer": "0001-com-ubuntu-server-focal",
-                                "sku": "20_04-lts"
+                                "publisher": "swxtchiollc1614108926893",
+                                "offer": "cloudswxtch-vm-001",
+                                "sku": "[if(equals(steps('basics').planSection.plan, 'payg'), 'swx-poc-001', 'byol-001')]"
                             },
                             "visible": true,
                             "scope": {
