@@ -18,6 +18,21 @@ cd swx-cloudSwXtch-AzureTemplates
 az ts create -n cloudSwxtch-from-mp-image -g $rg -v 1 -f MPTemplateVM.json --ui-form-definition MPTemplateUI.json
 ```
 
+## Plans
+
+The template form offers these plans of the cloudSwXtch Marketplace offer:
+
+| Plan         | Installs                                      | Licensing                             |
+| ------------ | --------------------------------------------- | ------------------------------------- |
+| `byol`       | cloudSwXtch 4.2 on Ubuntu                     | cloudSwXtch 4.x license file          |
+| `payg`       | cloudSwXtch 4.2 on Ubuntu                     | Hourly charge while the VM is running |
+| `byol-rhel9` | cloudSwXtch 5.0 on Red Hat Enterprise Linux 9 | cloudSwXtch 5.0 license file          |
+| `payg-rhel9` | cloudSwXtch 5.0 on Red Hat Enterprise Linux 9 | Hourly charge while the VM is running |
+
+## Updating an installed template
+
+A template installed before the cloudSwXtch 5.0 plans were added offers only `byol` and `payg`. To get the new plans, install it again from the current files: in the Azure cloud shell, run `git pull` in the `swx-cloudSwXtch-AzureTemplates` directory (or clone it again), then run the same `az ts create` command as above and answer `y` when asked whether to overwrite version 1. cloudSwXtches already created from the template are not affected.
+
 ## Using the template
 
 Using the template once it has been installed to your subscription is easy. Within the Azure Portal navagate to the template and choose **Deploy**.

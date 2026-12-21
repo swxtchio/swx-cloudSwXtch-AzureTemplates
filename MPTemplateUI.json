@@ -43,13 +43,23 @@
                                         "allowedValues": [
                                             {
                                                 "label": "byol",
-                                                "description": "Needs a license file to work",
+                                                "description": "cloudSwXtch 4.2 on Ubuntu. Needs a license file to work",
                                                 "value": "byol"
                                             },
                                             {
                                                 "label": "payg",
-                                                "description": "Hourly charge while VM is running",
+                                                "description": "cloudSwXtch 4.2 on Ubuntu. Hourly charge while VM is running",
                                                 "value": "payg"
+                                            },
+                                            {
+                                                "label": "byol-rhel9",
+                                                "description": "cloudSwXtch 5.0 on RHEL 9. Needs a cloudSwXtch 5.0 license file to work",
+                                                "value": "byol-rhel9"
+                                            },
+                                            {
+                                                "label": "payg-rhel9",
+                                                "description": "cloudSwXtch 5.0 on RHEL 9. Hourly charge while VM is running",
+                                                "value": "payg-rhel9"
                                             }
                                         ],
                                         "required": true
@@ -132,7 +142,7 @@
                             "imageReference": {
                                 "publisher": "swxtchiollc1614108926893",
                                 "offer": "cloudswxtch-vm-001",
-                                "sku": "[if(equals(steps('basics').planSection.plan, 'payg'), 'swx-poc-001', 'byol-001')]"
+                                "sku": "[if(equals(steps('basics').planSection.plan, 'byol-rhel9'), 'byol-rhel9-001', if(equals(steps('basics').planSection.plan, 'payg-rhel9'), 'swx-poc-rhel9-001', if(equals(steps('basics').planSection.plan, 'payg'), 'swx-poc-001', 'byol-001')))]"
                             },
                             "visible": true,
                             "scope": {
@@ -431,7 +441,7 @@
                 "avsId": "[if(steps('network').AdvancedSection.avsEnable, steps('network').AdvancedSection.avsTextBox, '')]",
                 "avzone": "[steps('network').AdvancedSection.avzone]",
                 "tagsByResource": "[steps('basics').TagsSection.Tags]",
-                "imageSKU": "[if(equals(steps('basics').planSection.plan, 'byol'), 'byol-001', if(equals(steps('basics').planSection.plan, 'payg'), 'swx-poc-001', 'invalid') )]",
+                "imageSKU": "[if(equals(steps('basics').planSection.plan, 'byol-rhel9'), 'byol-rhel9-001', if(equals(steps('basics').planSection.plan, 'payg-rhel9'), 'swx-poc-rhel9-001', if(equals(steps('basics').planSection.plan, 'byol'), 'byol-001', if(equals(steps('basics').planSection.plan, 'payg'), 'swx-poc-001', 'invalid'))))]",
                 "adminName": "[steps('basics').adminName]",
                 "credentials": "[steps('basics').credentials]"
             },
